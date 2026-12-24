@@ -9,7 +9,7 @@ from rag.vector_store import VectorStore
 def ingest(pdf_path, folder="index"):
     pages = read_pdf(pdf_path)
     chunks = chunk_pages(pages)
-    if not chunks:  # no text: don't overwrite a good index with an empty one
+    if not chunks:  # no text: keep the old index on disk
         return VectorStore()
     vectors = embed([c["text"] for c in chunks])
     store = VectorStore()
